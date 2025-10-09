@@ -1,0 +1,99 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+*.whl
+
+# Virtual environment
+.env
+venv/
+env/
+ENV/
+.venv/
+.pipenv/
+.poetry/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+
+# Logs and local data
+*.log
+*.pot
+*.mo
+*.sqlite3
+*.db
+*.pkl
+*.bak
+*.tmp
+
+# dotenv environment variables
+.env
+.env.*
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# VS Code / PyCharm / other IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# macOS
+.DS_Store
+
+# Linux
+*~
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Docker
+*.pid
+*.sock
+
+# Saved image directory
+*/output_images
+
+# test files
+*/*test*.*
+*test*.*
+*cctv.csv
+test.py
+!app/config/test.json
+# weights file
+*.pt
+*/weights/*
+
+*.mp4
+*.jpg
+
+__pycache__
+*.pth
+*.pt
+.vscode
+.DS_Store
