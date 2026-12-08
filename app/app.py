@@ -84,47 +84,46 @@ class ApiApp:
             
 
 
+load_dotenv()
+config_getter = ConfigGetterService(env=os.environ.get("ENV", "test"))
+device = os.environ.get("DEVICE")
+
+response_formatter = ResponseFormatter()
+
+pose_model = YoloPoseModel(
+    weights_path=config_getter.get("model.pose_model.weights_path"), 
+    device=device,
+    conf_thres=float(config_getter.get("model.pose_model.conf_thres")),
+    iou_thres=float(config_getter.get("model.pose_model.iou_thres"))
+)
+
+pose_classifier_model = ClassifierModel(
+    input_dim=int(config_getter.get("model.pose_classification.input_size")),
+    weights_path=config_getter.get("model.pose_classification.weights_path")
+)
+pose_inference_service = PoseInferenceService(
+    model=pose_classifier_model.get_model(),
+    threshold=float(config_getter.get("model.pose_classification.threshold")),
+    device=device
+)
+
+
+feature_extractor = FeatureExtractor()
+
+model_router = ModelRouter(
+    response_formatter=response_formatter,
+    config=config_getter,
+    pose_inference_service=pose_inference_service,
+    feature_extractor=feature_extractor,
+    yolo_pose_model=pose_model
+)
+app = ApiApp(
+    response_formatter=response_formatter,
+    model_router=model_router,
+    config_getter=config_getter
+).app
 
 if __name__ == "__main__":
-    load_dotenv()
-    config_getter = ConfigGetterService(env=os.environ.get("ENV", "test"))
-    device = os.environ.get("DEVICE")
-
-    response_formatter = ResponseFormatter()
-
-    pose_model = YoloPoseModel(
-        weights_path=config_getter.get("model.pose_model.weights_path"), 
-        device=device,
-        conf_thres=float(config_getter.get("model.pose_model.conf_thres")),
-        iou_thres=float(config_getter.get("model.pose_model.iou_thres"))
-    )
-
-    pose_classifier_model = ClassifierModel(
-        input_dim=int(config_getter.get("model.pose_classification.input_size")),
-        weights_path=config_getter.get("model.pose_classification.weights_path")
-    )
-    pose_inference_service = PoseInferenceService(
-        model=pose_classifier_model.get_model(),
-        threshold=float(config_getter.get("model.pose_classification.threshold")),
-        device=device
-    )
-
-
-    feature_extractor = FeatureExtractor()
-
-    model_router = ModelRouter(
-        response_formatter=response_formatter,
-        config=config_getter,
-        pose_inference_service=pose_inference_service,
-        feature_extractor=feature_extractor,
-        yolo_pose_model=pose_model
-    )
-    app = ApiApp(
-        response_formatter=response_formatter,
-        model_router=model_router,
-        config_getter=config_getter
-    ).app
-
-
+    
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)

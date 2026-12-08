@@ -15,10 +15,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY ../../app /app
 
 ENV DEVICE="cuda"
-ENV ENV="staging"
-ENV CONFIDENCE_THRESHOLD=0.71
+ENV ENV="prod"
 
+EXPOSE 8000
 
-EXPOSE 5060
-
-CMD ["gunicorn", "-k", "uvicorn.workers.UvicornWorker", "app:app", "--workers", "4", "--bind", "0.0.0.0:5060", "--timeout", "120", "--max-requests", "1000", "--max-requests-jitter", "100"]
+CMD ["gunicorn", "-k", "uvicorn.workers.UvicornWorker", "app:app", "--workers", "8", "--bind", "0.0.0.0:8000", "--timeout", "30"]

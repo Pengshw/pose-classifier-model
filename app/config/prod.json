@@ -1,0 +1,32 @@
+{
+    "model": {
+        "pose_model": {
+            "name": "yolo-pose",
+            "type": "yolo-pose",
+            "version": "11s",
+            "conf_thres": 0.25,
+            "iou_thres": 0.45,
+            "weights_path": "./model/weights/yolo11s-pose.pt"
+        },
+        "pose_classification": {
+            "name": "yolo-pose-classification",
+            "type": "pose-classification",
+            "version": "1.0.0",
+            "threshold": 0.7,
+            "weights_path": "./model/weights/pose_best.pth",
+            "input_size": 52,
+            "num_classes": 2,
+            "class_names": {
+                "0": "unraise",
+                "1": "raise"
+            }
+        }
+    },
+    "app": {
+        "name": "YOLO POSE Classification API - PROD",
+        "version": "1.0.0",
+        "root_message": "PROD - YOLO POSE Model Service is running",
+        "description": "PROD - API for detecting poses using YOLO model",
+        "tags": ["pose", "yolo", "classification", "prod"]
+    }
+}
